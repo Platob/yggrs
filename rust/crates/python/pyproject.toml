@@ -1,0 +1,26 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "yggrs"
+description = "Yggdrasil optimized data access and timeseries trading analysis"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "License :: OSI Approved :: Apache Software License",
+]
+dynamic = ["version"]
+
+[project.urls]
+Repository = "https://github.com/Platob/yggrs"
+
+[tool.maturin]
+# The crate lives in a workspace; point maturin at this crate's manifest.
+manifest-path = "Cargo.toml"
+# Produce an abi3 wheel (stable ABI, one wheel for CPython 3.9+).
+features = ["pyo3/abi3-py39"]
+strip = true

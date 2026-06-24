@@ -1,0 +1,11 @@
+# Rust build artifacts
+/target
+**/*.rs.bk
+
+# maturin / Python build outputs
+/wheels
+*.so
+*.pyd
+
+# Local Cargo config overrides
+.cargo/config.local.toml

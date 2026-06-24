@@ -1,0 +1,23 @@
+[package]
+name = "yggrs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Python bindings for yggrs: optimized data access and timeseries trading analysis"
+
+[lib]
+# The Python extension module name. `import yggrs` loads this.
+name = "yggrs"
+# cdylib: required to produce a loadable Python extension (.so/.pyd).
+# rlib: lets the bindings also be used/tested as a normal Rust crate.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yggrs-core.workspace = true
+
+[dependencies.pyo3]
+version = "0.27"
+# abi3-py39: build a single wheel compatible with CPython 3.9+ (stable ABI).
+features = ["abi3-py39", "extension-module"]

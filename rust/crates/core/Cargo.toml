@@ -1,0 +1,16 @@
+[package]
+name = "yggrs-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Pure-Rust core for yggrs: optimized data access and timeseries trading analysis"
+
+[lib]
+name = "yggrs_core"
+# rlib only: this crate stays a pure-Rust library, free of any Python coupling
+# so it can be reused from other Rust crates, FFI layers, or WASM.
+crate-type = ["rlib"]
+
+[dependencies]
